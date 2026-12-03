@@ -14,6 +14,7 @@
 .btn-open{background:#d9bd8c;color:#3d202c;border:none;padding:16px 32px;margin-top:28px;font-family:Jost,sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;border-radius:50px;cursor:pointer;box-shadow:0 10px 25px #0005;animation:pulse 2s infinite}
 .btn-music{position:fixed;right:16px;bottom:16px;z-index:100;width:48px;height:48px;border-radius:50%;border:2px solid #d9bd8c;background:#6f263d;color:white;font-size:20px;cursor:pointer;box-shadow:0 8px 20px #0004;display:none}
 .btn-music.playing{animation:spin 4s linear infinite}
+.btn-auto{position:fixed;left:16px;bottom:16px;z-index:100;background:#d9bd8c;color:#3d202c;border:none;padding:10px 14px;border-radius:50px;font-size:11px;letter-spacing:1px;font-family:Jost,sans-serif;box-shadow:0 8px 20px #0004;cursor:pointer;display:none}
 .hero{min-height:100vh;padding:55px 25px;text-align:center;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;color:white;position:relative;background:linear-gradient(to top,#3d202cee 0%,#3d202c66 45%,#3d202c33 100%),url('foto1.jpg') center 20%/cover;overflow:hidden}
 .hero:before{content:"";position:absolute;inset:16px;border:1px solid #d9bd8c}.hero>*{position:relative}
 .hero h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:64px;line-height:1.1;margin:18px 0;text-shadow:0 2px 20px #0008}
@@ -39,6 +40,7 @@
 .countdown{display:flex;gap:10px;justify-content:center;margin:20px 0}
 .cd{background:#fffdf9;border:1px solid #d7bd91;padding:12px 8px;min-width:62px}
 .cd b{font-family:'Cormorant Garamond',serif;font-size:28px;color:#6f263d;display:block;line-height:1}.cd span{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#78686a}
+input,select,textarea{font-family:Jost,sans-serif}
 @keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -58,6 +60,7 @@
 </div>
 
 <button id="btnMusik" class="btn-music" onclick="toggleMusik()">🎵</button>
+<button id="btnAuto" class="btn-auto" onclick="toggleAuto()">⏸️ BERHENTI</button>
 <audio id="musik" loop preload="auto"><source src="musik.mp3" type="audio/mpeg"></audio>
 
 <main class="page" id="mainContent">
@@ -75,12 +78,13 @@
 
 <p class="small" style="margin-top:24px">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
 <div class="names">Muhamad Djody Ramadan</div><p class="parents">Putra kedua dari<br>Alm. Bapak Sigit Wisanggono<br>& Ibu I'in Sainah</p><div class="orn">&</div>
-<div class="names">Putri Komala Sari</div><p class="parents">Putri kedua dari<br>Bapak Komar Jaya<br>& Ibu Dariyah</p></section>
+<div class="names">Putri Komala Sari</div><p class="parents">Putri kedua dari<br>Bapak Komar Jaya<br>& Ibu Sariyah</p></section>
 
 <section class="section"><div class="orn">✦ ❦ ✦</div><h2>Hari Bahagia</h2>
 <div class="countdown"><div class="cd"><b id="d">00</b><span>Hari</span></div><div class="cd"><b id="h">00</b><span>Jam</span></div><div class="cd"><b id="m">00</b><span>Menit</span></div><div class="cd"><b id="s">00</b><span>Detik</span></div></div>
 <div class="event"><h3>Akad Nikah</h3><p>Sabtu, 26 Desember 2026</p><div class="date">08.00 WIB</div></div>
 <div class="event"><h3>Resepsi</h3><p>Sabtu, 26 Desember 2026</p><div class="date">Setelah akad nikah</div></div>
+<p class="small">Tempat acara</p><a class="btn" href="https://maps.app.goo.gl/SG4AK6QDFa9ABGpTA" target="_blank" rel="noopener">Buka Lokasi Google Maps</a></section>
 
 <!-- BARCODE MAPS -->
 <section class="section" style="background:#fffdf9"><div class="orn">✦ ❦ ✦</div><h2 style="font-size:32px;margin:10px 0 8px">Lokasi Acara</h2><p class="small" style="margin-bottom:18px">Scan barcode di bawah ini<br>untuk membuka lokasi acara di Google Maps</p>
@@ -89,6 +93,26 @@
 <a class="btn" href="https://maps.app.goo.gl/SG4AK6QDFa9ABGpTA" target="_blank" rel="noopener">Buka Lokasi Google Maps</a>
 <p class="small" style="margin-top:8px;color:#a08a8a">Atau scan barcode di atas</p></section>
 
+<!-- RSVP -->
+<section class="section" style="background:#fbf7f0"><div class="orn">✦ ❦ ✦</div><h2 style="font-size:32px;margin:10px 0 8px">Konfirmasi Kehadiran</h2><p class="small" style="margin-bottom:20px">Mohon konfirmasi kehadiran Bapak/Ibu/Saudara/i<br>sebelum 20 Desember 2026 ya 🙏</p>
+<div style="max-width:360px;margin:auto;background:#fffdf9;border:1px solid #d7bd91;padding:22px 18px;text-align:left">
+<label style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#6f263d">Nama Lengkap *</label>
+<input id="rsvpNama" type="text" placeholder="" style="width:100%;padding:12px;margin:8px 0 16px;border:1px solid #d7bd91;background:white;font-size:13px;outline:none">
+<label style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#6f263d">Konfirmasi *</label>
+<div style="display:flex;gap:10px;margin:8px 0 16px">
+<label style="flex:1;text-align:center;background:#fbf7f0;border:1px solid #d7bd91;padding:12px;font-size:12px;cursor:pointer"><input type="radio" name="hadir" value="Hadir" checked> Hadir</label>
+<label style="flex:1;text-align:center;background:#fbf7f0;border:1px solid #d7bd91;padding:12px;font-size:12px;cursor:pointer"><input type="radio" name="hadir" value="Tidak Bisa Hadir"> Tidak Hadir</label>
+</div>
+<label style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#6f263d">Jumlah Tamu</label>
+<select id="rsvpJumlah" style="width:100%;padding:12px;margin:8px 0 16px;border:1px solid #d7bd91;background:white;font-size:13px">
+<option value="1 Orang">1 Orang</option><option value="2 Orang">2 Orang</option><option value="3 Orang">3 Orang</option><option value="4 Orang / Keluarga">4 Orang / Keluarga</option>
+</select>
+<label style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#6f263d">Ucapan / Doa Buat Pengantin</label>
+<textarea id="rsvpPesan" rows="3" placeholder="Contoh: Selamat ya Djody & Putri, semoga jadi keluarga sakinah..." style="width:100%;padding:12px;margin:8px 0 18px;border:1px solid #d7bd91;background:white;font-size:13px;outline:none;resize:none"></textarea>
+<button onclick="kirimRSVP()" style="width:100%;background:#6f263d;color:white;border:none;padding:15px;font-size:12px;letter-spacing:2px;cursor:pointer">KIRIM KONFIRMASI VIA WHATSAPP</button>
+<p class="small" style="text-align:center;margin:12px 0 0">Setelah klik, akan terbuka WhatsApp<br>tinggal pencet kirim saja</p>
+</div></section>
+
 <section class="footer"><div class="orn">✦ ❦ ✦</div><p class="small">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.</p><p class="small">Atas kehadiran dan doa restunya, kami ucapkan terima kasih.</p><div class="names">Djody & Putri</div><p class="small">Wassalamu’alaikum warahmatullahi wabarakatuh</p></section>
 </main>
 
@@ -96,17 +120,52 @@
 let musik=document.getElementById('musik');
 let btnMusik=document.getElementById('btnMusik');
 let isPlaying=false;
+let autoJalan=false;
+let autoTimer=null;
+
 function bukaUndangan(){
   document.getElementById('cover').classList.add('hide');
   document.body.style.overflow='auto';
   btnMusik.style.display='block';
+  document.getElementById('btnAuto').style.display='block';
   musik.play().then(()=>{isPlaying=true;btnMusik.classList.add('playing');}).catch(()=>{});
   buatHati();
+  setTimeout(()=>{ startAuto(); }, 1200);
 }
 function toggleMusik(){
   if(isPlaying){musik.pause();isPlaying=false;btnMusik.classList.remove('playing');}
   else{musik.play();isPlaying=true;btnMusik.classList.add('playing');}
 }
+function startAuto(){
+  autoJalan=true;
+  document.getElementById('btnAuto').textContent='⏸️ BERHENTI';
+  if(autoTimer) clearInterval(autoTimer);
+  autoTimer=setInterval(()=>{
+    window.scrollBy(0,1);
+    if((window.innerHeight+window.scrollY)>=document.body.scrollHeight-5){ stopAuto(); }
+  },30);
+}
+function stopAuto(){
+  autoJalan=false;
+  document.getElementById('btnAuto').textContent='▶️ AUTO JALAN';
+  if(autoTimer) clearInterval(autoTimer);
+}
+function toggleAuto(){ if(autoJalan) stopAuto(); else startAuto(); }
+document.addEventListener('touchstart', ()=>{ if(autoJalan) stopAuto(); }, {passive:true});
+document.addEventListener('wheel', ()=>{ if(autoJalan) stopAuto(); }, {passive:true});
+
+function kirimRSVP(){
+  let nama=document.getElementById('rsvpNama').value.trim();
+  let hadir=document.querySelector('input[name="hadir"]:checked').value;
+  let jumlah=document.getElementById('rsvpJumlah').value;
+  let pesan=document.getElementById('rsvpPesan').value.trim();
+  if(!nama){ alert('Isi dulu nama lengkapnya ya 🙏'); return; }
+  // GANTI NOMOR INI DENGAN NOMOR WA BOS / PUTRI, format 62 tanpa 0
+  let noWA='0858-8168-2511';
+  let teks='Assalamu\'alaikum Djody & Putri 🙏%0A%0A*KONFIRMASI KEHADIRAN*%0A%0ANama: '+encodeURIComponent(nama)+'%0AKehadiran: '+encodeURIComponent(hadir)+'%0AJumlah: '+encodeURIComponent(jumlah)+'%0AUcapan: '+encodeURIComponent(pesan||'-');
+  window.open('https://wa.me/'+noWA+'?text='+teks,'_blank');
+}
+
 function buatHati(){
   let emojis=['❤️','🌹','✨','💖','🤍'];
   for(let i=0;i<18;i++){
