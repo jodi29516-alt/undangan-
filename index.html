@@ -160,10 +160,15 @@ function kirimRSVP(){
   let jumlah=document.getElementById('rsvpJumlah').value;
   let pesan=document.getElementById('rsvpPesan').value.trim();
   if(!nama){ alert('Isi dulu nama lengkapnya ya 🙏'); return; }
-  // GANTI NOMOR INI DENGAN NOMOR WA BOS / PUTRI, format 62 tanpa 0
-  let noWA='0858-8168-2511';
-  let teks='Assalamu\'alaikum Djody & Putri 🙏%0A%0A*KONFIRMASI KEHADIRAN*%0A%0ANama: '+encodeURIComponent(nama)+'%0AKehadiran: '+encodeURIComponent(hadir)+'%0AJumlah: '+encodeURIComponent(jumlah)+'%0AUcapan: '+encodeURIComponent(pesan||'-');
-  window.open('https://wa.me/'+noWA+'?text='+teks,'_blank');
+
+  // NOMOR UDAH BENER, format 62 tanpa 0
+  let noWA='6285881682511';
+
+  // Pesan dibuat polos dulu, baru di-encode SEMUA sekaligus
+  // Biar tanda & dan spasi gak bikin kepotong
+  let pesanWA = "Assalamu'alaikum Djody dan Putri 🙏\n\n*KONFIRMASI KEHADIRAN*\n\nNama: " + nama + "\nKehadiran: " + hadir + "\nJumlah: " + jumlah + "\nUcapan: " + (pesan || '-');
+
+  window.open('https://wa.me/' + noWA + '?text=' + encodeURIComponent(pesanWA), '_blank');
 }
 
 function buatHati(){
