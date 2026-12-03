@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6f263d"><title>Undangan Pernikahan Djody & Putri</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Italiana&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eee6df;color:#392a2d;font-family:Jost,Arial,sans-serif;font-weight:300;overflow:hidden}
+.page{max-width:520px;margin:auto;background:#fbf7f0;min-height:100vh;box-shadow:0 0 30px #0001;position:relative;overflow:hidden}
+#cover{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:white;background:linear-gradient(#3d202c99,#3d202c99),url('foto1.jpg') center 20%/cover;transition:transform 1s ease,opacity 1s ease}
+#cover.hide{transform:translateY(-100%);opacity:0;pointer-events:none}
+#cover:before{content:"";position:absolute;inset:16px;border:1px solid #d9bd8c}
+#cover>*{position:relative}
+.cover-names{font-family:'Great Vibes',cursive;font-size:62px;line-height:1.05;margin:18px 0;text-shadow:0 2px 20px #000a;animation:fadeUp 1.2s ease both}
+.kicker{font-family:Italiana,serif;font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#f0d9b0}
+.btn-open{background:#d9bd8c;color:#3d202c;border:none;padding:16px 32px;margin-top:28px;font-family:Jost,sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;border-radius:50px;cursor:pointer;box-shadow:0 10px 25px #0005;animation:pulse 2s infinite}
+.btn-music{position:fixed;right:16px;bottom:16px;z-index:100;width:48px;height:48px;border-radius:50%;border:2px solid #d9bd8c;background:#6f263d;color:white;font-size:20px;cursor:pointer;box-shadow:0 8px 20px #0004;display:none}
+.btn-music.playing{animation:spin 4s linear infinite}
+.hero{min-height:100vh;padding:55px 25px;text-align:center;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;color:white;position:relative;background:linear-gradient(to top,#3d202cee 0%,#3d202c66 45%,#3d202c33 100%),url('foto1.jpg') center 20%/cover;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:16px;border:1px solid #d9bd8c}.hero>*{position:relative}
+.hero h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:64px;line-height:1.1;margin:18px 0;text-shadow:0 2px 20px #0008}
+.amp{font-family:Italiana,serif;color:#e2c28b;font-size:22px;letter-spacing:3px}
+.intro,.section,.footer{text-align:center;padding:45px 28px}
+.orn{color:#c9a66b;letter-spacing:7px;font-size:23px}
+.quote{font:italic 24px/1.6 'Cormorant Garamond',serif;color:#6f263d}
+.small{font-size:12px;line-height:2;color:#78686a;letter-spacing:.3px}
+.names{font-family:'Great Vibes',cursive;font-weight:400;font-size:48px;line-height:1.1;color:#6f263d;margin:18px 0 8px}
+.parents{font-size:12px;line-height:2;color:#6f6263;margin:8px 0 22px;letter-spacing:.4px}
+.section{border-top:1px solid #eadfce}.section h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:42px;color:#6f263d;margin:10px 0 22px;letter-spacing:1px}
+.photo-frame{width:260px;height:360px;margin:10px auto 22px;border-radius:140px 140px 12px 12px;overflow:hidden;border:3px solid #c9a66b;outline:1px solid #c9a66b;outline-offset:8px;box-shadow:0 15px 30px #0002}
+.photo-frame img{width:100%;height:100%;object-fit:cover;object-position:center 20%;animation:slowZoom 12s ease-in-out infinite alternate}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:400px;margin:10px auto 8px}
+.gallery .card{border:2px solid #d9bd8c;padding:5px;background:white;box-shadow:0 8px 20px #0001}
+.gallery .card:nth-child(1){transform:rotate(-2deg)}
+.gallery .card:nth-child(2){transform:rotate(2deg);margin-top:18px}
+.gallery img{width:100%;height:220px;object-fit:cover;object-position:center 20%;display:block}
+.event{max-width:360px;margin:12px auto;padding:22px 15px;border:1px solid #d7bd91;background:#fffdf9}
+.event h3{font-family:'Cormorant Garamond',serif;font-size:30px;color:#6f263d;margin:0 0 10px}.event p{font-size:12px;letter-spacing:.5px}.date{font:26px 'Cormorant Garamond',serif;color:#6f263d;margin:12px}
+.btn{display:inline-block;background:#6f263d;color:white;text-decoration:none;padding:14px 22px;margin:10px 3px;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-family:Jost,sans-serif}
+.footer{background:#f1e8df}.footer .names{font-size:52px}
+.countdown{display:flex;gap:10px;justify-content:center;margin:20px 0}
+.cd{background:#fffdf9;border:1px solid #d7bd91;padding:12px 8px;min-width:62px}
+.cd b{font-family:'Cormorant Garamond',serif;font-size:28px;color:#6f263d;display:block;line-height:1}.cd span{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#78686a}
+@keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes slowZoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+@keyframes fall{0%{transform:translateY(-10vh) rotate(0deg);opacity:0}10%{opacity:1}100%{transform:translateY(110vh) rotate(340deg);opacity:0}}
+.heart{position:absolute;top:0;font-size:18px;color:#e2c28b;opacity:0;pointer-events:none;animation:fall linear infinite}
+.reveal{animation:fadeUp 1s ease both}
+</style></head>
+<body>
+<div id="cover">
+  <div class="kicker">The Wedding Invitation</div>
+  <div class="cover-names">Djody<br>&<br>Putri</div>
+  <div class="kicker">Sabtu • 26 Desember 2026</div>
+  <p class="small" style="color:#fff;margin-top:18px">Kepada Yth.<br><b style="color:#f0d9b0;font-size:14px">Bapak / Ibu / Saudara/i</b><br>Tamu Undangan</p>
+  <button class="btn-open" onclick="bukaUndangan()">✉️ Buka Undangan</button>
+  <p class="small" style="color:#ffffffaa;margin-top:12px">Klik untuk membuka + musik</p>
+</div>
+
+<button id="btnMusik" class="btn-music" onclick="toggleMusik()">🎵</button>
+<audio id="musik" loop preload="auto"><source src="musik.mp3" type="audio/mpeg"></audio>
+
+<main class="page" id="mainContent">
+<section class="hero"><div class="kicker">The Wedding Invitation</div><h1 class="reveal">Muhamad Djody<br><span class="amp">&amp;</span><br>Putri Komala Sari</h1><div class="kicker">Sabtu • 26 Desember 2026</div><p class="kicker">Dengan penuh rasa syukur</p></section>
+
+<section class="intro"><div class="orn">✦ ❦ ✦</div><p class="quote">“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri...”</p><p class="small">QS. Ar-Rum: 21</p>
+<div class="photo-frame"><img src="foto1.jpg" alt="Djody & Putri"></div>
+
+<div style="margin:28px 0 10px"><div class="orn">✦ ❦ ✦</div><h2 style="font-family:'Cormorant Garamond',serif;font-size:32px;color:#6f263d;margin:8px 0 16px">Momen Bahagia</h2>
+<div class="gallery">
+  <div class="card"><img src="foto1.jpg" alt="Djody & Putri 1"></div>
+  <div class="card"><img src="foto2.jpg" alt="Djody & Putri 2"></div>
+</div>
+<p class="small" style="margin-top:10px">Djody & Putri<br>26 Desember 2026</p></div>
+
+<p class="small" style="margin-top:24px">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
+<div class="names">Muhamad Djody Ramadan</div><p class="parents">Putra kedua dari<br>Alm. Bapak Sigit Wisanggono<br>& Ibu I'in Sainah</p><div class="orn">&</div>
+<div class="names">Putri Komala Sari</div><p class="parents">Putri kedua dari<br>Bapak Komar Jaya<br>& Ibu Dariyah</p></section>
+
+<section class="section"><div class="orn">✦ ❦ ✦</div><h2>Hari Bahagia</h2>
+<div class="countdown"><div class="cd"><b id="d">00</b><span>Hari</span></div><div class="cd"><b id="h">00</b><span>Jam</span></div><div class="cd"><b id="m">00</b><span>Menit</span></div><div class="cd"><b id="s">00</b><span>Detik</span></div></div>
+<div class="event"><h3>Akad Nikah</h3><p>Sabtu, 26 Desember 2026</p><div class="date">08.00 WIB</div></div>
+<div class="event"><h3>Resepsi</h3><p>Sabtu, 26 Desember 2026</p><div class="date">Setelah akad nikah</div></div>
+
+<!-- BARCODE MAPS -->
+<section class="section" style="background:#fffdf9"><div class="orn">✦ ❦ ✦</div><h2 style="font-size:32px;margin:10px 0 8px">Lokasi Acara</h2><p class="small" style="margin-bottom:18px">Scan barcode di bawah ini<br>untuk membuka lokasi acara di Google Maps</p>
+<a href="https://maps.app.goo.gl/SG4AK6QDFa9ABGpTA" target="_blank" rel="noopener" style="display:inline-block;background:white;padding:14px;border:2px solid #d9bd8c;box-shadow:0 10px 25px #0001;border-radius:12px"><img src="barcode.jpg" alt="Barcode Lokasi" style="width:200px;height:200px;object-fit:contain;display:block"></a>
+<p class="small" style="margin-top:16px">Djody & Putri<br>Sabtu, 26 Desember 2026</p>
+<a class="btn" href="https://maps.app.goo.gl/SG4AK6QDFa9ABGpTA" target="_blank" rel="noopener">Buka Lokasi Google Maps</a>
+<p class="small" style="margin-top:8px;color:#a08a8a">Atau scan barcode di atas</p></section>
+
+<section class="footer"><div class="orn">✦ ❦ ✦</div><p class="small">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.</p><p class="small">Atas kehadiran dan doa restunya, kami ucapkan terima kasih.</p><div class="names">Djody & Putri</div><p class="small">Wassalamu’alaikum warahmatullahi wabarakatuh</p></section>
+</main>
+
+<script>
+let musik=document.getElementById('musik');
+let btnMusik=document.getElementById('btnMusik');
+let isPlaying=false;
+function bukaUndangan(){
+  document.getElementById('cover').classList.add('hide');
+  document.body.style.overflow='auto';
+  btnMusik.style.display='block';
+  musik.play().then(()=>{isPlaying=true;btnMusik.classList.add('playing');}).catch(()=>{});
+  buatHati();
+}
+function toggleMusik(){
+  if(isPlaying){musik.pause();isPlaying=false;btnMusik.classList.remove('playing');}
+  else{musik.play();isPlaying=true;btnMusik.classList.add('playing');}
+}
+function buatHati(){
+  let emojis=['❤️','🌹','✨','💖','🤍'];
+  for(let i=0;i<18;i++){
+    let s=document.createElement('div');
+    s.className='heart';
+    s.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    s.style.left=Math.random()*100+'%';
+    s.style.animationDuration=(4+Math.random()*5)+'s';
+    s.style.animationDelay=(Math.random()*4)+'s';
+    s.style.fontSize=(14+Math.random()*14)+'px';
+    document.getElementById('mainContent').appendChild(s);
+  }
+}
+let target=new Date('2026-12-26T08:00:00+07:00').getTime();
+setInterval(()=>{
+  let now=new Date().getTime();let diff=target-now;
+  if(diff<0) diff=0;
+  document.getElementById('d').textContent=String(Math.floor(diff/86400000)).padStart(2,'0');
+  document.getElementById('h').textContent=String(Math.floor(diff%86400000/3600000)).padStart(2,'0');
+  document.getElementById('m').textContent=String(Math.floor(diff%3600000/60000)).padStart(2,'0');
+  document.getElementById('s').textContent=String(Math.floor(diff%60000/1000)).padStart(2,'0');
+},1000);
+</script>
+</body></html>
